@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PixelConvert — Mobile Page Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-canvas: #0B0E13;
+    --bg-chrome: #12161D;
+    --bg-surface: #171C24;
+    --bg-elevated: #1D232E;
+    --border: #262E3B;
+    --border-soft: #1E2530;
+    --text-hi: #ECEFF4;
+    --text-mid: #97A1B3;
+    --text-low: #545E70;
+    --accent: #FF6A3D;
+    --accent-soft: rgba(255,106,61,0.13);
+    --accent-line: rgba(255,106,61,0.35);
+    --teal: #34D8C4;
+    --teal-soft: rgba(52,216,196,0.13);
+    --amber: #FFB648;
+    --amber-soft: rgba(255,182,72,0.13);
+    --violet: #9B8CFF;
+    --violet-soft: rgba(155,140,255,0.13);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(255,106,61,0.05), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(52,216,196,0.04), transparent 60%),
+      var(--bg-canvas);
+    font-family: var(--font-body);
+    color: var(--text-hi);
+    padding: 48px 32px 100px;
+  }
+  .canvas-title{ font-family: var(--font-display); font-size: 22px; font-weight:600; margin-bottom: 6px; }
+  .canvas-sub{ font-family: var(--font-mono); font-size:11.5px; color: var(--text-low); margin-bottom:40px; }
+  .frames{ display:flex; flex-wrap:wrap; gap: 38px; align-items:flex-start; }
+  .frame-block{ width: 300px; }
+  .stage-label{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-low); margin-bottom: 10px; }
+  .stage-label span{ color: var(--accent); }
+
+  .phone{ background:#000; border-radius:38px; padding:10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7); }
+  .phone-screen{ background: var(--bg-surface); border-radius:28px; overflow:hidden; min-height:600px; display:flex; flex-direction:column; }
+  .status-bar{ display:flex; justify-content:space-between; align-items:center; padding:14px 20px 4px; font-family: var(--font-mono); font-size:11px; color: var(--text-hi); }
+
+  .m-header{ display:flex; align-items:center; justify-content:space-between; padding:10px 18px 4px; gap:10px; }
+  .m-brand{ display:flex; align-items:center; gap:8px; font-family: var(--font-display); font-weight:600; font-size:14px; }
+  .brand-mark{ width:20px; height:20px; border-radius:6px; background: linear-gradient(135deg, var(--accent), #C93E17); position:relative; flex-shrink:0; }
+  .brand-mark::after{ content:""; position:absolute; inset:4px; border-radius:2px; background: var(--bg-surface); clip-path: polygon(0 0, 60% 0, 100% 100%, 40% 100%); }
+  .m-back{ width:28px; height:28px; border-radius:8px; background: var(--bg-elevated); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .m-back svg{ width:13px; height:13px; stroke: var(--text-mid); }
+  .m-title{ font-family: var(--font-display); font-size:19px; font-weight:600; padding: 6px 18px 12px; }
+  .m-crumb{ font-family: var(--font-mono); font-size:9.5px; color: var(--text-low); padding: 0 18px; margin-top:2px; }
+  .avatar{ width:26px; height:26px; border-radius:50%; background: var(--bg-elevated); border:1px solid var(--border); flex-shrink:0; }
+
+  .m-body{ padding: 4px 18px 90px; flex:1; display:flex; flex-direction:column; gap:14px; overflow:hidden; }
+
+  .m-upload-card{ background: var(--bg-elevated); border:1px solid var(--border); border-radius:16px; padding:24px 16px; display:flex; flex-direction:column; align-items:center; gap:9px; }
+  .m-upload-icon{ width:42px; height:42px; border-radius:50%; background: var(--accent-soft); border:1px solid var(--accent-line); display:flex; align-items:center; justify-content:center; }
+  .m-upload-icon svg{ width:18px; height:18px; stroke: var(--accent); }
+  .m-upload-title{ font-size:13px; font-weight:500; }
+  .m-upload-sub{ font-family: var(--font-mono); font-size:10px; color: var(--text-low); text-align:center; }
+
+  .m-field{ display:flex; flex-direction:column; gap:6px; }
+  .m-field label{ font-size:10.5px; color:var(--text-mid); }
+  .select{ width:100%; background: var(--bg-elevated); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-family: var(--font-mono); font-size:11.5px; color: var(--text-hi); display:flex; justify-content:space-between; align-items:center; }
+  .select svg{ width:11px; height:11px; stroke: var(--text-low); }
+
+  .chip-row{ display:flex; gap:7px; }
+  .chip{ flex:1; text-align:center; padding:7px 0; border-radius:7px; border:1px solid var(--border); font-family: var(--font-mono); font-size:10px; color: var(--text-mid); }
+  .chip.on{ background: var(--teal-soft); border-color: rgba(52,216,196,0.4); color: var(--teal); }
+  .chip.on.violet{ background: var(--violet-soft); border-color: rgba(155,140,255,0.4); color: var(--violet); }
+  .chip.on.amber{ background: var(--amber-soft); border-color: rgba(255,182,72,0.4); color: var(--amber); }
+
+  .quality-track{ height:5px; border-radius:3px; background: var(--border); position:relative; margin:12px 2px 6px; }
+  .quality-fill{ position:absolute; left:0; top:0; bottom:0; width:42%; border-radius:3px; background: var(--accent); }
+  .quality-knob{ position:absolute; left:42%; top:50%; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%; background: var(--accent); border:3px solid var(--bg-surface); box-shadow:0 0 0 1px var(--accent-line); }
+  .quality-labels{ display:flex; justify-content:space-between; font-size:9px; color: var(--text-low); font-family: var(--font-mono); }
+  .m-quality-head{ display:flex; justify-content:space-between; align-items:baseline; }
+  .m-quality-val{ font-family: var(--font-mono); font-size:11.5px; color: var(--accent); }
+
+  .gauge{ display:flex; align-items:center; gap:10px; padding:11px 12px; background: var(--bg-elevated); border:1px solid var(--border); border-radius:10px; }
+  .gauge-bars{ flex:1; display:flex; align-items:flex-end; gap:2px; height:26px; }
+  .gauge-bar{ flex:1; background: var(--border); border-radius:2px 2px 0 0; }
+  .gauge-bar.out{ background: linear-gradient(180deg, var(--accent), #C93E17); }
+  .gauge-nums{ font-family: var(--font-mono); font-size:10px; white-space:nowrap; text-align:right; }
+  .gauge-nums .from{ color: var(--text-low); text-decoration:line-through; }
+  .gauge-nums .to{ color: var(--accent); font-weight:600; display:block; margin-top:2px; }
+
+  .m-cta{ background: var(--accent); color:#1A0D06; text-align:center; padding:13px; border-radius:10px; font-weight:600; font-size:13px; }
+  .m-cta-outline{ background:transparent; border:1px solid var(--border); color: var(--text-hi); text-align:center; padding:12px; border-radius:10px; font-weight:600; font-size:12.5px; }
+
+  .m-section-label{ font-family: var(--font-mono); font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color: var(--text-low); }
+  .m-history-row{ display:flex; align-items:center; gap:10px; background: var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:10px 11px; }
+  .m-history-icon{ width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .m-history-icon svg{ width:13px; height:13px; }
+  .m-history-name{ font-size:11.5px; }
+  .m-history-meta{ font-family: var(--font-mono); font-size:9.5px; color:var(--text-low); }
+  .m-status-pill{ font-family: var(--font-mono); font-size:9px; padding:3px 8px; border-radius:999px; white-space:nowrap; margin-left:auto; }
+  .m-status-pill.done{ background: var(--teal-soft); color: var(--teal); }
+  .m-status-pill.live{ background: var(--amber-soft); color: var(--amber); }
+
+  /* stats + tool grid (Home) */
+  .stats-row-m{ display:flex; gap:8px; }
+  .stat-m{ flex:1; background: var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:10px 11px; }
+  .stat-m .num{ font-family: var(--font-display); font-size:16px; font-weight:600; }
+  .stat-m .lbl{ font-family: var(--font-mono); font-size:8.5px; color: var(--text-low); margin-top:2px; }
+  .tool-grid-m{ display:grid; grid-template-columns: repeat(2,1fr); gap:8px; }
+  .tool-card-m{ background: var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .tool-card-m-icon{ width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .tool-card-m-icon svg{ width:13px; height:13px; }
+  .tool-card-m-name{ font-size:11px; font-weight:600; line-height:1.25; }
+  .tool-card-m-desc{ font-size:9px; color: var(--text-low); line-height:1.3; }
+
+  /* waveform (cutter tools) */
+  .filmstrip-m{ display:flex; gap:2px; height:38px; border-radius:8px; overflow:hidden; margin-bottom:6px; }
+  .filmstrip-m div{ flex:1; background: linear-gradient(160deg, #232B39, #171B23); border-right:1px solid #0e1116; }
+  .waveform-m{ position:relative; background: var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:12px 10px 8px; }
+  .wave-bars-m{ display:flex; align-items:center; gap:1.5px; height:44px; position:relative; }
+  .wave-bar-m{ flex:1; background: var(--border); border-radius:2px; }
+  .wave-selection-m{ position:absolute; top:0; bottom:0; background: rgba(255,106,61,0.14); border-left:2px solid var(--accent); border-right:2px solid var(--accent); }
+  .wave-handle-m{ position:absolute; top:50%; transform:translateY(-50%); width:8px; height:22px; border-radius:4px; background: var(--accent); }
+  .wave-ruler-m{ display:flex; justify-content:space-between; margin-top:5px; font-family: var(--font-mono); font-size:8.5px; color: var(--text-low); }
+  .time-grid-m{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .time-field-m{ background: var(--bg-elevated); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
+  .time-field-m label{ display:block; font-size:8.5px; color:var(--text-low); font-family: var(--font-mono); margin-bottom:3px; }
+  .time-field-m .val{ font-family: var(--font-mono); font-size:12.5px; color: var(--text-hi); }
+  .time-field-m .val.accent{ color: var(--accent); }
+
+  /* projects cards */
+  .proj-card-m{ background: var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:6px; }
+  .proj-card-m-top{ display:flex; align-items:center; gap:9px; }
+  .proj-card-m-name{ font-size:12px; flex:1; }
+  .proj-card-m-meta{ font-family: var(--font-mono); font-size:10px; color: var(--text-low); display:flex; justify-content:space-between; }
+  .proj-card-m-meta .delta{ color: var(--teal); }
+  .type-pill{ font-family: var(--font-mono); font-size:9px; color: var(--text-mid); background: var(--bg-surface); border:1px solid var(--border); padding:2px 7px; border-radius:999px; }
+
+  /* settings */
+  .settings-title-m{ font-family: var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.08em; color: var(--accent); margin: 6px 0 4px; }
+  .settings-row-m{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-soft); gap:10px; }
+  .settings-row-m:last-child{ border-bottom:none; }
+  .settings-row-m-name{ font-size:12px; }
+  .settings-row-m-desc{ font-size:9.5px; color: var(--text-low); margin-top:2px; }
+  .toggle{ width:34px; height:19px; border-radius:999px; background: var(--border); position:relative; flex-shrink:0; }
+  .toggle::after{ content:""; position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%; background: var(--text-mid); }
+  .toggle.on{ background: var(--accent-soft); border:1px solid var(--accent-line); }
+  .toggle.on::after{ background: var(--accent); left:17px; }
+
+  /* help accordion */
+  .accordion-item-m{ border:1px solid var(--border); border-radius:10px; overflow:hidden; background: var(--bg-elevated); }
+  .accordion-q-m{ padding:11px 12px; font-size:11.5px; font-weight:500; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .accordion-q-m svg{ width:11px; height:11px; stroke: var(--text-low); flex-shrink:0; }
+  .accordion-a-m{ padding:0 12px 12px; font-size:10.5px; color: var(--text-mid); line-height:1.55; }
+
+  /* bottom nav */
+  .bottom-nav{ position:absolute; left:10px; right:10px; bottom:10px; background: rgba(23,28,36,0.9); backdrop-filter: blur(6px); border:1px solid var(--border); border-radius:20px; display:flex; padding:8px 6px; }
+  .bn-item{ flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 0; border-radius:14px; }
+  .bn-item svg{ width:16px; height:16px; stroke: var(--text-low); }
+  .bn-item span{ font-size:8.5px; color: var(--text-low); font-family: var(--font-mono); }
+  .bn-item.active svg{ stroke: var(--accent); }
+  .bn-item.active span{ color: var(--accent); }
+
+  .phone-screen{ position:relative; }
+</style>
+</head>
+<body>
+
+<div class="canvas-title">PixelConvert — Mobile Page Set</div>
+<div class="canvas-sub">10 frames · same system as desktop, bottom nav: Home · Projects · Settings</div>
+
+<div class="frames">
+
+<!-- 1. HOME -->
+<div class="frame-block">
+  <div class="stage-label">Frame 01 <span>·</span> Home</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-brand"><div class="brand-mark"></div>PixelConvert</div><div class="avatar"></div></div>
+    <div class="m-title">Good evening</div>
+    <div class="m-body">
+      <div class="stats-row-m">
+        <div class="stat-m"><div class="num">184</div><div class="lbl">files</div></div>
+        <div class="stat-m"><div class="num">2.1 GB</div><div class="lbl">saved</div></div>
+        <div class="stat-m"><div class="num">52%</div><div class="lbl">avg. cut</div></div>
+      </div>
+      <div class="m-section-label">Tools</div>
+      <div class="tool-grid-m">
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><div class="tool-card-m-name">Video Transcoder</div><div class="tool-card-m-desc">Re-encode &amp; shrink</div></div>
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:var(--violet-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.8"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.12 15.88M8.12 8.12L12 12"/></svg></div><div class="tool-card-m-name">Video Cutter</div><div class="tool-card-m-desc">Trim clips</div></div>
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:var(--teal-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div class="tool-card-m-name">Video → MP3</div><div class="tool-card-m-desc">Extract audio</div></div>
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:var(--amber-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.12 15.88M8.12 8.12L12 12"/></svg></div><div class="tool-card-m-name">MP3 Cutter</div><div class="tool-card-m-desc">Trim &amp; fade</div></div>
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:rgba(236,239,244,0.08)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><div class="tool-card-m-name">Image Compressor</div><div class="tool-card-m-desc">Batch-shrink</div></div>
+        <div class="tool-card-m"><div class="tool-card-m-icon" style="background:rgba(236,239,244,0.08)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></div><div class="tool-card-m-name">PDF Optimizer</div><div class="tool-card-m-desc">Compress docs</div></div>
+      </div>
+      <div class="m-section-label">Recent activity</div>
+      <div class="m-history-row"><div class="m-history-icon" style="background:var(--teal-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><div style="flex:1;"><div class="m-history-name">interview_raw.mp4</div><div class="m-history-meta">50.9 → 30.1 MB</div></div><span class="m-status-pill done">done</span></div>
+      <div class="m-history-row"><div class="m-history-icon" style="background:var(--amber-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><div style="flex:1;"><div class="m-history-name">product_demo_2.mov</div><div class="m-history-meta">estimating…</div></div><span class="m-status-pill live">64%</span></div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 2. VIDEO TRANSCODER -->
+<div class="frame-block">
+  <div class="stage-label">Frame 02 <span>·</span> Video Transcoder</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › Transcoder</div><div class="avatar"></div></div>
+    <div class="m-title">Video Transcoder</div>
+    <div class="m-body">
+      <div class="m-upload-card">
+        <div class="m-upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+        <div class="m-upload-title">Upload a video</div>
+        <div class="m-upload-sub">runs on-device via ffmpeg.wasm</div>
+      </div>
+      <div class="m-field"><label>Output format</label><div class="select">WebM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div></div>
+      <div class="m-field"><label>Codec</label><div class="chip-row"><div class="chip on">AV1</div><div class="chip">VP9</div><div class="chip">H.264</div></div></div>
+      <div class="m-field"><div class="m-quality-head"><label>Quality</label><span class="m-quality-val">Balanced</span></div><div class="quality-track"><div class="quality-fill"></div><div class="quality-knob"></div></div><div class="quality-labels"><span>Low</span><span>Balanced</span><span>High</span></div></div>
+      <div class="gauge"><div class="gauge-bars"><div class="gauge-bar" style="height:55%"></div><div class="gauge-bar" style="height:80%"></div><div class="gauge-bar out" style="height:30%"></div><div class="gauge-bar out" style="height:45%"></div></div><div class="gauge-nums"><span class="from">50.9 MB</span><span class="to">≈ 30.1 MB</span></div></div>
+      <div class="m-cta">Start compression</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 3. VIDEO CUTTER -->
+<div class="frame-block">
+  <div class="stage-label">Frame 03 <span>·</span> Video Cutter <span style="color:var(--violet)">· new</span></div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › Video Cutter</div><div class="avatar"></div></div>
+    <div class="m-title">keynote_2026.mp4</div>
+    <div class="m-body">
+      <div class="filmstrip-m"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="waveform-m">
+        <div class="wave-bars-m" id="wm1">
+          <div class="wave-selection-m" style="left:22%; width:40%;"></div>
+          <div class="wave-handle-m" style="left:22%;"></div>
+          <div class="wave-handle-m" style="left:62%;"></div>
+        </div>
+        <div class="wave-ruler-m"><span>00:00</span><span>01:00</span><span>02:12</span></div>
+      </div>
+      <div class="time-grid-m">
+        <div class="time-field-m"><label>START</label><div class="val accent">00:29</div></div>
+        <div class="time-field-m"><label>END</label><div class="val accent">01:11</div></div>
+        <div class="time-field-m"><label>DURATION</label><div class="val">00:42</div></div>
+        <div class="time-field-m"><label>OUTPUT</label><div class="val">≈ 9.8 MB</div></div>
+      </div>
+      <div class="m-field"><label>Export format</label><div class="chip-row"><div class="chip on violet">MP4</div><div class="chip">WebM</div><div class="chip">GIF</div></div></div>
+      <div class="m-cta">Cut &amp; export clip</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 4. MP3 CUTTER -->
+<div class="frame-block">
+  <div class="stage-label">Frame 04 <span>·</span> MP3 Cutter <span style="color:var(--amber)">· new</span></div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › MP3 Cutter</div><div class="avatar"></div></div>
+    <div class="m-title">morning_voice_memo.mp3</div>
+    <div class="m-body">
+      <div class="waveform-m" style="margin-top:4px;">
+        <div class="wave-bars-m" id="wm2">
+          <div class="wave-selection-m" style="left:10%; width:55%;"></div>
+          <div class="wave-handle-m" style="left:10%;"></div>
+          <div class="wave-handle-m" style="left:65%;"></div>
+        </div>
+        <div class="wave-ruler-m"><span>00:00</span><span>00:40</span><span>01:18</span></div>
+      </div>
+      <div class="time-grid-m">
+        <div class="time-field-m"><label>START</label><div class="val accent">00:08</div></div>
+        <div class="time-field-m"><label>END</label><div class="val accent">00:51</div></div>
+        <div class="time-field-m"><label>DURATION</label><div class="val">00:43</div></div>
+        <div class="time-field-m"><label>OUTPUT</label><div class="val">≈ 1.1 MB</div></div>
+      </div>
+      <div class="m-field"><label>Fade</label><div class="chip-row"><div class="chip on amber">In</div><div class="chip on amber">Out</div><div class="chip">None</div></div></div>
+      <div class="m-field"><label>Export format</label><div class="chip-row"><div class="chip on">MP3</div><div class="chip">WAV</div><div class="chip">AAC</div></div></div>
+      <div class="m-cta">Cut &amp; export audio</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 5. VIDEO TO MP3 -->
+<div class="frame-block">
+  <div class="stage-label">Frame 05 <span>·</span> Video → MP3 <span style="color:var(--teal)">· new</span></div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › Video → MP3</div><div class="avatar"></div></div>
+    <div class="m-title">Video → MP3</div>
+    <div class="m-body">
+      <div class="m-upload-card">
+        <div class="m-upload-icon" style="background:var(--teal-soft); border-color:rgba(52,216,196,0.4);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="m-upload-title">Drop a video to extract audio</div>
+        <div class="m-upload-sub">keeps audio track only</div>
+      </div>
+      <div class="m-field"><label>Audio format</label><div class="chip-row"><div class="chip on">MP3</div><div class="chip">AAC</div><div class="chip">WAV</div></div></div>
+      <div class="m-field"><label>Bitrate</label><div class="select">192 kbps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div></div>
+      <div class="gauge"><div class="gauge-bars"><div class="gauge-bar" style="height:90%"></div><div class="gauge-bar" style="height:85%"></div><div class="gauge-bar out" style="height:8%"></div><div class="gauge-bar out" style="height:10%"></div></div><div class="gauge-nums"><span class="from">128 MB</span><span class="to">≈ 4.2 MB</span></div></div>
+      <div class="m-cta">Extract audio</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 6. IMAGE COMPRESSOR -->
+<div class="frame-block">
+  <div class="stage-label">Frame 06 <span>·</span> Image Compressor</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › Image Compressor</div><div class="avatar"></div></div>
+    <div class="m-title">Image Compressor</div>
+    <div class="m-body">
+      <div class="m-upload-card">
+        <div class="m-upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <div class="m-upload-title">Drop images to compress</div>
+        <div class="m-upload-sub">batch up to 50 files</div>
+      </div>
+      <div class="m-field"><label>Output format</label><div class="chip-row"><div class="chip on">WebP</div><div class="chip">AVIF</div><div class="chip">JPG</div></div></div>
+      <div class="m-field"><div class="m-quality-head"><label>Quality</label><span class="m-quality-val">78</span></div><div class="quality-track"><div class="quality-fill" style="width:78%"></div><div class="quality-knob" style="left:78%"></div></div><div class="quality-labels"><span>Small</span><span>Sharp</span></div></div>
+      <div class="gauge"><div class="gauge-bars"><div class="gauge-bar" style="height:70%"></div><div class="gauge-bar" style="height:85%"></div><div class="gauge-bar out" style="height:14%"></div><div class="gauge-bar out" style="height:18%"></div></div><div class="gauge-nums"><span class="from">4.2 MB</span><span class="to">≈ 640 KB</span></div></div>
+      <div class="m-cta">Compress all</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 7. PDF OPTIMIZER -->
+<div class="frame-block">
+  <div class="stage-label">Frame 07 <span>·</span> PDF Optimizer</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Home › PDF Optimizer</div><div class="avatar"></div></div>
+    <div class="m-title">PDF Optimizer</div>
+    <div class="m-body">
+      <div class="m-upload-card">
+        <div class="m-upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></div>
+        <div class="m-upload-title">Drop a PDF to optimize</div>
+        <div class="m-upload-sub">scans, reports, exports</div>
+      </div>
+      <div class="m-field"><label>Downsampling</label><div class="chip-row"><div class="chip on">150 dpi</div><div class="chip">300 dpi</div><div class="chip">Off</div></div></div>
+      <div class="m-field"><label>Compression level</label><div class="select">Aggressive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div></div>
+      <div class="settings-row-m"><div class="settings-row-m-name">Strip metadata</div><div class="toggle on"></div></div>
+      <div class="gauge"><div class="gauge-bars"><div class="gauge-bar" style="height:95%"></div><div class="gauge-bar" style="height:80%"></div><div class="gauge-bar out" style="height:16%"></div><div class="gauge-bar out" style="height:12%"></div></div><div class="gauge-nums"><span class="from">18.4 MB</span><span class="to">≈ 3.1 MB</span></div></div>
+      <div class="m-cta">Optimize PDF</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 8. PROJECTS -->
+<div class="frame-block">
+  <div class="stage-label">Frame 08 <span>·</span> Projects</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-brand"><div class="brand-mark"></div>Projects</div><div class="avatar"></div></div>
+    <div class="m-title">All projects</div>
+    <div class="m-body">
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">interview_raw.mp4</div><span class="type-pill">Transcode</span></div><div class="proj-card-m-meta"><span>50.9 MB → 30.1 MB</span><span class="delta">-41%</span></div></div>
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">keynote_2026.mp4</div><span class="type-pill" style="color:var(--violet)">Cutter</span></div><div class="proj-card-m-meta"><span>02:12 → 00:42</span><span class="delta" style="color:var(--violet)">clip</span></div></div>
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">podcast_ep14.mp4</div><span class="type-pill">Video→MP3</span></div><div class="proj-card-m-meta"><span>210 MB → 6.4 MB</span><span class="delta">-97%</span></div></div>
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">morning_voice_memo.mp3</div><span class="type-pill" style="color:var(--amber)">MP3 Cutter</span></div><div class="proj-card-m-meta"><span>01:18 → 00:43</span><span class="delta" style="color:var(--amber)">clip</span></div></div>
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">hero_banner.png</div><span class="type-pill">Image</span></div><div class="proj-card-m-meta"><span>4.2 MB → 640 KB</span><span class="delta">-85%</span></div></div>
+      <div class="proj-card-m"><div class="proj-card-m-top"><div class="proj-card-m-name">product_demo_2.mov</div><span class="type-pill">Transcode</span></div><div class="proj-card-m-meta"><span>72.3 MB → —</span><span style="color:var(--amber)">64% · running</span></div></div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 9. SETTINGS -->
+<div class="frame-block">
+  <div class="stage-label">Frame 09 <span>·</span> Settings</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-brand"><div class="brand-mark"></div>Settings</div><div class="avatar"></div></div>
+    <div class="m-title">Settings</div>
+    <div class="m-body">
+      <div class="settings-title-m">Processing</div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Default quality</div><div class="settings-row-m-desc">Used when a tool has none set</div></div><div class="select" style="width:110px;">Balanced</div></div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Multi-threaded encoding</div><div class="settings-row-m-desc">Faster on large files</div></div><div class="toggle on"></div></div>
+      <div class="settings-title-m">Storage</div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Auto-clear cache</div><div class="settings-row-m-desc">After each export</div></div><div class="toggle on"></div></div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Save location</div><div class="settings-row-m-desc">Where exports are written</div></div><div class="select" style="width:110px;">Downloads</div></div>
+      <div class="settings-title-m">Privacy</div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Local-only processing</div><div class="settings-row-m-desc">Nothing is uploaded, ever</div></div><div class="toggle on"></div></div>
+      <div class="settings-row-m"><div><div class="settings-row-m-name">Usage analytics</div><div class="settings-row-m-desc">Anonymous, aggregate</div></div><div class="toggle"></div></div>
+      <div class="settings-title-m">Support</div>
+      <div class="settings-row-m"><div class="settings-row-m-name">Help &amp; FAQ</div><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--text-low)" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 10. HELP -->
+<div class="frame-block">
+  <div class="stage-label">Frame 10 <span>·</span> Help</div>
+  <div class="phone"><div class="phone-screen">
+    <div class="status-bar"><span>9:30</span><span>●●● 4G 100%</span></div>
+    <div class="m-header"><div class="m-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div><div style="font-family:var(--font-mono); font-size:10px; color:var(--text-low);">Settings › Help</div><div class="avatar"></div></div>
+    <div class="m-title">Help &amp; FAQ</div>
+    <div class="m-body">
+      <div class="accordion-item-m"><div class="accordion-q-m">Do my files get uploaded?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></div><div class="accordion-a-m">No — every tool runs in-browser via WebAssembly. Nothing leaves your device.</div></div>
+      <div class="accordion-item-m"><div class="accordion-q-m">Why is Video Cutter instant?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="accordion-item-m"><div class="accordion-q-m">Largest file I can process?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="accordion-item-m"><div class="accordion-q-m">Can I batch-process files?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="m-upload-card" style="align-items:flex-start; text-align:left; gap:10px;">
+        <div class="m-section-label">Still stuck?</div>
+        <div style="font-size:11.5px; color:var(--text-mid); line-height:1.5;">Send a note and we'll reply within a day.</div>
+        <div class="m-cta-outline" style="width:100%;">Contact support</div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></div>
+      <div class="bn-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Projects</span></div>
+      <div class="bn-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></div>
+    </div>
+  </div></div>
+</div>
+
+</div>
+
+<script>
+  function fillWave(container, seed, count){
+    let bars = '';
+    for(let i=0;i<count;i++){
+      const h = 14 + Math.abs(Math.sin(i*0.7+seed)) * 26;
+      bars += `<div class="wave-bar-m" style="height:${h.toFixed(0)}px"></div>`;
+    }
+    container.innerHTML += bars;
+  }
+  document.querySelectorAll('.wave-bars-m').forEach((el, i) => fillWave(el, i+3, 42));
+</script>
+
+</body>
+</html>

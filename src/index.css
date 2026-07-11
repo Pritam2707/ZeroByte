@@ -1,0 +1,32 @@
+/* index.css */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@theme {
+  --color-bg-canvas: #0B0E13;
+  --color-bg-chrome: #12161D;
+  --color-bg-surface: #171C24;
+  --color-bg-elevated: #1D232E;
+  --color-border: #262E3B;
+  --color-border-soft: #1E2530;
+  --color-text-hi: #ECEFF4;
+  --color-text-mid: #97A1B3;
+  --color-text-low: #545E70;
+  --color-primary: #FF6A3D;
+  --color-teal: #34D8C4;
+  --color-amber: #FFB648;
+  --color-violet: #9B8CFF;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+:root{
+  color: var(--color-text-hi);
+}
+.bg-dashboard-glow {
+  background: 
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 106, 61, 0.05), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(52, 216, 196, 0.04), transparent 60%),
+    var(--color-bg-canvas); /* Hook directly to your theme variable */
+}

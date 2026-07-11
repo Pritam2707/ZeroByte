@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="100%" height="100%" fill="none">
+  <style>
+    .brand-text { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; fill: #FFFFFF; font-size: 28px; letter-spacing: -0.03em; }
+    .brand-light { font-weight: 300; fill: #A5B4FC; }
+    .pulse-dot { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; transform-origin: 50px 50px; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(0.85); } }
+  </style>
+
+  <!-- ================= ICON START ================= -->
+  <!-- Outer Ghost Ring (Segmented Border) -->
+  <circle cx="50" cy="50" r="38" stroke="#222F4B" stroke-width="3" stroke-dasharray="6 5" />
+  
+  <!-- The Dynamic Infinite '0' Track -->
+  <path d="M50 22C34.536 22 22 34.536 22 50C22 65.464 34.536 78 50 78C65.464 78 78 65.464 78 50" 
+        stroke="url(#zeroGlow)" stroke-width="7.5" stroke-linecap="round" />
+        
+  <!-- Core 'Byte' Dot (Animated via CSS) -->
+  <circle cx="50" cy="50" r="6.5" fill="#34D399" class="pulse-dot" />
+  <!-- ================= ICON END ================= -->
+
+  <!-- ================= TYPOGRAPHY ================= -->
+  <text x="105" y="59" class="brand-text">Zero<tspan class="brand-light">Byte</tspan></text>
+
+  <!-- Gradients Definition -->
+  <defs>
+    <linearGradient id="zeroGlow" x1="22" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5B4FC" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+</svg>
