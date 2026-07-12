@@ -5,26 +5,28 @@ import Sidebar from './components/Sidebar.tsx'
 import { Route, Routes } from 'react-router'
 import HomeScreen from './Screens/HomeScreen.tsx'
 import NotFound from './Screens/NotFound.tsx'
+import Dock from './components/Dock.tsx'
 
 function App() {
 
   return (
-    <>
-      <div className='bg-bg-canvas  w-screen h-screen flex'>
-        <ScreenSizeTester />
-        <Sidebar/>
-        
-        <div className='h-screen  w-full '>
-          <Routes>
-        <Route path="/" element={<HomeScreen />} />
-       
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-          
-        </div>
+    <div className='flex bg-bg-canvas  w-screen h-dvh flex-col md:flex-row overflow-hidden'>
+      <ScreenSizeTester />
+      <Sidebar />
+
+      <div className='flex-1  w-full overflow-y-auto '>
+        <Routes>
+          <Route path="/" element={<HomeScreen />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
       </div>
+
+
+      <Dock />
       <PWABadge />
-    </>
+
+    </div>
   )
 }
 

@@ -26,3 +26,4 @@ dev-dist
 bun.lock
 desig_desktop.html
 design_mobile.html
+src/firebase.js

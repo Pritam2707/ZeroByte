@@ -14,7 +14,7 @@ export default function Sidebar(): JSX.Element {
     ]
 
     return (
-        <div className="hidden md:block p-4 h-full lg:w-64 w-56 bg-bg-canvas flex flex-col">
+        <div className="hidden md:block p-4 h-full  lg:w-64 w-56 bg-bg-canvas flex flex-col">
             <img src={Logo} alt="" />
             <ul className="mt-6">
             {navItems.map((item) => {

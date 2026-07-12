@@ -1,6 +1,7 @@
 import type { JSX } from "react/jsx-runtime";
 import Greeting from "../components/Greeting";
 import { DocumentArrowDownIcon, MusicalNoteIcon, PhotoIcon, ScissorsIcon, SpeakerWaveIcon, VideoCameraIcon } from "@heroicons/react/24/outline";
+import Logo from "../assets/svgviewer-output.svg"
 
 interface CardPropsOne {
     largeText: string;
@@ -43,6 +44,8 @@ export default function HomeScreen(): JSX.Element {
 
     return (
         <div className="w-full h-full overflow-y-scroll bg-bg-surface  p-6">
+            <img src={Logo} alt=""  className="block md-hidden h-16 -ml-4 -mt-6"/>
+
             <nav className="text-text-mid text-md flex flex-col my-4 ">
                 <span className="">Home</span>
                 <Greeting />
