@@ -31,6 +31,11 @@ export default function Help(): JSX.Element {
       id: "batch",
       question: "Can I batch-process multiple files at once?",
       answer: "Yes! You can drop multiple files onto our batch tools. They will be processed sequentially using a pool queue worker to keep your browser tab responsive without crashing your CPU threads."
+    },
+    {
+      id: "personal_question",
+      question: "How are you?",
+      answer: "I am fine thank you."
     }
   ];
 
