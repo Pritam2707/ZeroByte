@@ -1,4 +1,5 @@
 // import { Link } from "react-router";
+import { Link } from "react-router";
 import type { JSX } from "react/jsx-runtime"
 
 // UnavailablePage.jsx
@@ -37,13 +38,14 @@ export default function UnavailablePage(): JSX.Element {
                     >
                         Retry
                     </button>
-                    {/* <Link
+                    <Link
                         to="/"
                         className="border border-border text-text-hi font-semibold text-sm
                        rounded-lg px-6 py-2.5 hover:bg-bg-elevated transition-colors"
+                    replace
                     >
                         Go home
-                    </Link> */}
+                    </Link>
                 </div>
             </div>
         </div>

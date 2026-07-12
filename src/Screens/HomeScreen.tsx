@@ -1,7 +1,7 @@
 import type { JSX } from "react/jsx-runtime";
 import Greeting from "../components/Greeting";
 import { DocumentArrowDownIcon, MusicalNoteIcon, PhotoIcon, ScissorsIcon, SpeakerWaveIcon, VideoCameraIcon } from "@heroicons/react/24/outline";
-import Logo from "../assets/svgviewer-output.svg"
+import { Link } from "react-router";
 
 interface CardPropsOne {
     largeText: string;
@@ -26,7 +26,9 @@ interface CardPropsTwo {
 
 const CardTypeTwo = ({ largeText, smallText, icon: Icon, iconClassName }: CardPropsTwo): JSX.Element => {
     return (
-        <div className="flex flex-1 items-center justify-between p-4 rounded-xl bg-bg-elevated outline-1 outline-border gap-4">
+        <Link className="flex flex-1 items-center justify-between p-4 rounded-xl bg-bg-elevated outline-1 outline-border gap-4"
+        to={largeText.replace(/\s+/g, "").toLocaleLowerCase()}
+        >
             <div className="flex flex-col">
                 <div className="p-2 rounded-lg bg-bg-surface border border-border-soft mb-2 w-fit">
                     <Icon className={"w-6 h-6 " + iconClassName} />
@@ -36,7 +38,7 @@ const CardTypeTwo = ({ largeText, smallText, icon: Icon, iconClassName }: CardPr
             </div>
 
 
-        </div>
+        </Link>
     );
 };
 
@@ -44,10 +46,9 @@ export default function HomeScreen(): JSX.Element {
 
     return (
         <div className="w-full h-full overflow-y-scroll bg-bg-surface  p-6">
-            <img src={Logo} alt=""  className="block md-hidden h-16 -ml-4 -mt-6"/>
 
             <nav className="text-text-mid text-md flex flex-col my-4 ">
-                <span className="">Home</span>
+                <span className="text-primary text-xs">HOME</span>
                 <Greeting />
             </nav>
 
@@ -57,7 +58,7 @@ export default function HomeScreen(): JSX.Element {
                 <CardTypeOne largeText="52%" smallText="avg. reduction" />
             </div>
             <div className="text-text-mid text-md flex flex-col my-4 ">
-                <span className="">TOOLS</span>
+                <span className="text-primary">TOOLS</span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3  w-full gap-4 my-8">
@@ -74,7 +75,7 @@ export default function HomeScreen(): JSX.Element {
                     iconClassName="text-violet"
                 />
                 <CardTypeTwo
-                    largeText="Video -> MP3"
+                    largeText="Video to MP3"
                     smallText="Extract audio from any video track"
                     icon={MusicalNoteIcon}
                     iconClassName="text-teal"
@@ -99,7 +100,7 @@ export default function HomeScreen(): JSX.Element {
                 />
             </div>
              <div className="text-text-mid text-md flex flex-col my-4 ">
-                <span className="">RECENT ACTIVITY</span>
+                <span className="text-primary">RECENT ACTIVITY</span>
             </div>
         </div>
         

@@ -30,3 +30,31 @@
     radial-gradient(900px 500px at 95% 0%, rgba(52, 216, 196, 0.04), transparent 60%),
     var(--color-bg-canvas); /* Hook directly to your theme variable */
 }
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-border)) rgb(var(--color-bg-canvas));
+}
+/* index.css */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #262E3B #0B0E13; /* thumb, track — literal hex, not var() */
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E13;
+}
+::-webkit-scrollbar-thumb {
+  background: #262E3B;
+  border-radius: 999px;
+  border: 2px solid #0B0E13;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6A3D;
+}

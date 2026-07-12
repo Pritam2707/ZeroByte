@@ -14,7 +14,8 @@ export default function Dock(): JSX.Element {
 
     return (
     
-        <ul className="mx-auto  md:hidden  p-4  h-16 w-full flex items-center justify-around bg-bg-canvas rounded-xl border border-border">
+        <div className=" md:hidden bg-bg-surface">
+            <ul className="  p-4  h-16 w-full flex items-center justify-around bg-bg-canvas rounded-2xl border border-border">
         {navItems.map((item) => {
             const isActive = location.pathname === item.path
 
@@ -24,12 +25,14 @@ export default function Dock(): JSX.Element {
                         to={item.path}
                         className={`flex items-center px-4 py-2.5 rounded-md transition-colors duration-200 font-medium justify-center
             ${isActive ? 'text-text-hi bg-primary/25 outline-1 outline-primary' : 'text-text-mid hover:text-text-hi hover:bg-bg-elevated'}`}
-                    >
+                   replace
+                   >
                         <item.Icon className={`w-6 h-6 shrink-0 ${isActive ? "text-primary" : "text-mid"}`} />
                     </Link>
                 </li>
             )
         })}
         </ul>
+        </div>
     );
 }
