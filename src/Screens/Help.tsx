@@ -1,6 +1,6 @@
 import type { JSX } from "react/jsx-runtime";
 import { useState } from "react";
-import { Link } from "react-router";
+import Breadcrumb from "../components/BreadCrumb";
 
 interface FAQItem {
   id: string;
@@ -32,11 +32,7 @@ export default function Help(): JSX.Element {
       question: "Can I batch-process multiple files at once?",
       answer: "Yes! You can drop multiple files onto our batch tools. They will be processed sequentially using a pool queue worker to keep your browser tab responsive without crashing your CPU threads."
     },
-    {
-      id: "personal_question",
-      question: "How are you?",
-      answer: "I am fine thank you."
-    }
+   
   ];
 
   const toggleAccordion = (id: string) => {
@@ -46,14 +42,7 @@ export default function Help(): JSX.Element {
   return (
     <div className="w-full text-text-hi p-6 border border-border h-full overflow-y-auto bg-bg-surface">
 
-      <div className="w-full flex justify-between mt-4 items-center  pb-5">
-        <div>
-          <div className="text-xs font-medium text-primary tracking-wide uppercase mb-1">
-            <Link to="/" replace className="opacity-80">Home</Link>  <span className="mx-1 text-text-hi">&rsaquo;</span> <span className=" font-semibold">Help</span>
-          </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Help &amp; FAQ</h1>
-        </div>
-      </div>
+      <Breadcrumb page="Help"/>
 
       {/* Accordion Group Section */}
       <div className="space-y-3">

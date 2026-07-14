@@ -14,6 +14,7 @@ dev-dist
 *.local
 
 # Editor directories and files
+.firebase/*
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -26,4 +27,5 @@ dev-dist
 bun.lock
 desig_desktop.html
 design_mobile.html
+.firebaserc
 src/firebase.js
