@@ -106,7 +106,7 @@ To get a local copy up and running, follow these simple steps:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Pritam2077/ZeroByte.git
+git clone https://github.com/Pritam2707/ZeroByte.git
 
 # Navigate to the directory
 cd zerobyte
