@@ -111,7 +111,7 @@ export default function HomeScreen(): JSX.Element {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 w-full gap-4 my-8">
         <CardTypeTwo
           largeText="Video Transcoder"
-          smallText="Re-encode and shrink video files"
+          smallText="Re-encode and shrink video files(Experimental)"
           icon={VideoCameraIcon}
           iconClassName="text-primary"
         />

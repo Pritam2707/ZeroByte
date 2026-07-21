@@ -1,7 +1,6 @@
 /* index.css */
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 @theme {
   --color-bg-canvas: #0B0E13;
   --color-bg-chrome: #12161D;
@@ -21,6 +20,161 @@
   --font-body: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
+
+/* ============================================================================
+   EXPANDED APP VARIANT MATRIX
+   ============================================================================ */
+
+/* 🌌 Pure Black (OLED) - Maximum contrast battery-saver dashboard */
+.theme-oled {
+  --color-bg-canvas: #000000;
+  --color-bg-chrome: #05070A;
+  --color-bg-surface: #0A0D12;
+  --color-bg-elevated: #12161F;
+  --color-border: #1E2533;
+  --color-border-soft: #141924;
+  --color-text-hi: #FFFFFF;
+  --color-text-mid: #A3B1C6;
+  --color-text-low: #5C6B82;
+}
+
+/* 🧼 Light Mode - Standard high-visibility workspace layout */
+.theme-light {
+  --color-bg-canvas: #F4F6F9;
+  --color-bg-chrome: #EAEFF5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #F8FAFC;
+  --color-border: #CBD5E1;
+  --color-border-soft: #E2E8F0;
+  --color-text-hi: #0F172A;
+  --color-text-mid: #475569;
+  --color-text-low: #94A3B8;
+  --color-primary: #E04E1D; /* Slightly darker accent for better text contrast */
+}
+
+/* 🌲 Nord/Forest - Soft, low-strain cool slate and organic green tones */
+.theme-forest {
+  --color-bg-canvas: #1E2326;
+  --color-bg-chrome: #272E33;
+  --color-bg-surface: #2D353B;
+  --color-bg-elevated: #353E44;
+  --color-border: #47525A;
+  --color-border-soft: #3C474D;
+  --color-text-hi: #D3C6AA;
+  --color-text-mid: #9DA9A0;
+  --color-text-low: #7A8478;
+  --color-primary: #A7C080;
+  --color-teal: #83C092;
+  --color-amber: #DBBC7F;
+  --color-violet: #D699B6;
+}
+
+/* 👾 Cyberpunk / Neon - High contrast retrowave midnight palette */
+.theme-cyberpunk {
+  --color-bg-canvas: #0B0314;
+  --color-bg-chrome: #160729;
+  --color-bg-surface: #210B3B;
+  --color-bg-elevated: #301154;
+  --color-border: #7B2CBF;
+  --color-border-soft: #5A189A;
+  --color-text-hi: #00F5D4;
+  --color-text-mid: #FF007F;
+  --color-text-low: #9D4EDD;
+  --color-primary: #FF007F;
+  --color-teal: #00F5D4;
+  --color-amber: #FFB703;
+  --color-violet: #E0AAFF;
+}
+
+/* 🍂 Sepia / Vintage Paper - Classic look tailored for technical text readability */
+.theme-sepia {
+  --color-bg-canvas: #ECE4DB;
+  --color-bg-chrome: #DFD5C6;
+  --color-bg-surface: #F5EFE6;
+  --color-bg-elevated: #EADFC9;
+  --color-border: #D3C2A3;
+  --color-border-soft: #C5B291;
+  --color-text-hi: #433422;
+  --color-text-mid: #705E49;
+  --color-text-low: #9E8B73;
+  --color-primary: #A0522D;
+  --color-teal: #2E8B57;
+  --color-amber: #CD853F;
+  --color-violet: #6A5ACD;
+}
+
+/* ============================================================================
+   EXPANDED APATION VARIANT MATRIX (PART 2)
+   ============================================================================ */
+
+/* 🧛 Dracula - Classic vampire gothic dark room palette */
+.theme-dracula {
+  --color-bg-canvas: #1E1F29;
+  --color-bg-chrome: #282A36;
+  --color-bg-surface: #343746;
+  --color-bg-elevated: #44475A;
+  --color-border: #6272A4;
+  --color-border-soft: #4D5B80;
+  --color-text-hi: #F8F8F2;
+  --color-text-mid: #BD93F9;
+  --color-text-low: #6272A4;
+  --color-primary: #FF79C6;
+  --color-teal: #50FA7B;
+  --color-amber: #F1FA8C;
+  --color-violet: #BD93F9;
+}
+
+/* 🗼 Tokyo Night - Deep cyberpunk-influenced indigo night atmosphere */
+.theme-tokyonight {
+  --color-bg-canvas: #16161E;
+  --color-bg-chrome: #1A1B26;
+  --color-bg-surface: #24283B;
+  --color-bg-elevated: #2F3549;
+  --color-border: #383E56;
+  --color-border-soft: #292E42;
+  --color-text-hi: #A9B1D6;
+  --color-text-mid: #7AA2F7;
+  --color-text-low: #565F89;
+  --color-primary: #BB9AF7;
+  --color-teal: #73DACA;
+  --color-amber: #E0AF68;
+  --color-violet: #9ECE6A;
+}
+
+/* ⚡ Neon Frenzy - High-energy radioactive electric synthwave layout */
+.theme-neonfrenzy {
+  --color-bg-canvas: #050014;
+  --color-bg-chrome: #0D0025;
+  --color-bg-surface: #19003C;
+  --color-bg-elevated: #260054;
+  --color-border: #39007A;
+  --color-border-soft: #2E0059;
+  --color-text-hi: #39FF14; /* Neon Green */
+  --color-text-mid: #00FFFF; /* Neon Cyan */
+  --color-text-low: #BD00FF; /* Neon Purple */
+  --color-primary: #FF007F; /* Neon Pink */
+  --color-teal: #00FFFF;
+  --color-amber: #FFFF00;
+  --color-violet: #FF00FF;
+}
+
+/* 🎨 Colorful - An ultra-playful, candy-coated geometric workspace style */
+.theme-colorful {
+  --color-bg-canvas: #2B1B54;
+  --color-bg-chrome: #3D2375;
+  --color-bg-surface: #4E2A8E;
+  --color-bg-elevated: #633AA8;
+  --color-border: #FFD166;
+  --color-border-soft: #FF6B6B;
+  --color-text-hi: #FFFFFF;
+  --color-text-mid: #06D6A0;
+  --color-text-low: #118AB2;
+  --color-primary: #FF6B6B;
+  --color-teal: #06D6A0;
+  --color-amber: #FFD166;
+  --color-violet: #118AB2;
+}
+
 :root{
   color: var(--color-text-hi);
 }

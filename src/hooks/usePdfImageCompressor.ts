@@ -3,6 +3,7 @@ import { useState, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
 import * as pdfjsLib from "pdfjs-dist";
 import { useProjectHistory } from "./useProjectHistory";
+import { useSettings } from "./useSettings";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
 
@@ -27,10 +28,17 @@ interface UsePdfImageCompressorResult {
   ) => Promise<Blob | null>;
 }
 
-const TEXT_ITEM_THRESHOLD = 8;
+// Global baseline maps matching quality configuration tokens to precise compression coefficients
+const QUALITY_MAP = {
+  low: 0.50,
+  balanced: 0.72,
+  high: 0.88,
+};
 
 export function usePdfImageCompressor(): UsePdfImageCompressorResult {
   const { addEntry } = useProjectHistory();
+  const { settings } = useSettings(); // 👈 Hooked global app settings state
+
   const [compressing, setCompressing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
@@ -45,9 +53,9 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
     async (
       file: File,
       dpi: PdfDpiPreset,
-      jpegQuality = 0.72,
+      jpegQuality?:number,
       stripMetadata?: boolean,
-      flattenForms?: boolean
+      flattenForms = true 
     ): Promise<Blob | null> => {
       setCompressing(true);
       setError(null);
@@ -59,20 +67,28 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
       setOutputSize(null);
 
       try {
+        const appDefaultQualityToken = settings.general?.defaultQuality || "balanced";
+        const computedQuality = jpegQuality ?? QUALITY_MAP[appDefaultQualityToken];
+
+        const textItemThreshold = settings.pdf?.rasterizeThreshold ?? 8;
+
+        const shouldStripMetadata = stripMetadata ?? !(settings.image?.preserveMetadata ?? false);
+
         const sourceBytes = await file.arrayBuffer();
 
         const pdfjsDoc = await pdfjsLib.getDocument({ data: sourceBytes.slice(0) }).promise;
         const sourceLibDoc = await PDFDocument.load(sourceBytes.slice(0));
 
-        if (flattenForms) {
+        if (flattenForms || settings.pdf?.compressImages) {
           try {
             sourceLibDoc.getForm().flatten();
           } catch {
+       
           }
         }
 
         const outDoc = await PDFDocument.create();
-        if (stripMetadata) {
+        if (shouldStripMetadata) {
           outDoc.setTitle("");
           outDoc.setAuthor("");
           outDoc.setSubject("");
@@ -90,7 +106,8 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
         for (let i = 1; i <= pageCount; i++) {
           const pdfjsPage = await pdfjsDoc.getPage(i);
           const textContent = await pdfjsPage.getTextContent();
-          const isTextPage = textContent.items.length > TEXT_ITEM_THRESHOLD;
+          
+          const isTextPage = textContent.items.length > textItemThreshold;
 
           if (isTextPage) {
             const [copiedPage] = await outDoc.copyPages(sourceLibDoc, [i - 1]);
@@ -110,7 +127,7 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
               canvas.toBlob(
                 (b) => (b ? resolve(b) : reject(new Error("Canvas toBlob failed"))),
                 "image/jpeg",
-                jpegQuality
+                computedQuality
               );
             });
             const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
@@ -141,7 +158,6 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
         const blob = new Blob([outBytes.buffer as ArrayBuffer], { type: "application/pdf" });
         setOutputSize(blob.size);
 
-        // Commit successful optimization completion record to Ledger History
         void addEntry({
           id: crypto.randomUUID(),
           name: file.name,
@@ -157,7 +173,6 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
         const e = err instanceof Error ? err : new Error(String(err));
         setError(e);
 
-        // Append a diagnostic breakdown trace into the database repository state
         void addEntry({
           id: crypto.randomUUID(),
           name: file.name,
@@ -173,7 +188,7 @@ export function usePdfImageCompressor(): UsePdfImageCompressorResult {
         setCompressing(false);
       }
     },
-    [addEntry]
+    [addEntry, settings]
   );
 
   return {

@@ -1,3 +1,26 @@
+# Environment & Secret API Keys (Hide Firebase & App Keys)
+.env
+.env.*
+!.env.example
+src/firebase.js
+src/firebaseConfig.js
+src/firebaseConfig.ts
+
+# Firebase Caches & Local Emulator Data
+.firebase/
+.firebaserc
+firebase-debug.log*
+firebase-debug.*.log*
+.runtimeconfig.json
+
+# Build & Tooling Caches
+.cache/
+.vite/
+.eslintcache
+.parcel-cache/
+.next/
+.nuxt/
+
 # Logs
 logs
 *.log
@@ -7,14 +30,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# Dependencies
+node_modules/
+
+# Output Directories
 dist
 dist-ssr
 dev-dist
 *.local
 
 # Editor directories and files
-.firebase/*
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -25,7 +50,3 @@ dev-dist
 *.sln
 *.sw?
 bun.lock
-desig_desktop.html
-design_mobile.html
-.firebaserc
-src/firebase.js

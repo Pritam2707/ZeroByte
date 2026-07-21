@@ -15,7 +15,7 @@ export default function Breadcrumb({ page }: BreadcrumbProps): JSX.Element {
         <span className="opacity-80">{page.toUpperCase()}</span>
       </span>
       <span className="text-2xl font-bold text-text-hi font-display mt-1">
-        Image Compressor
+        {page}
       </span>
     </nav>
   );

@@ -6,7 +6,6 @@ interface Greeting {
   Icon: React.ComponentType<{ className?: string }>;
 }
 
-// 1. Static definitions to prevent recreating objects on every render
 const GREETINGS = {
   morning: { text: 'Good morning', Icon: SunIcon },
   afternoon: { text: 'Good afternoon', Icon: CloudIcon },
@@ -14,7 +13,6 @@ const GREETINGS = {
   night: { text: 'Good night', Icon: MoonIcon },
 } as const;
 
-// 2. Pure O(1) calculation — fast, testable, and runs instantly
 function getGreeting(): Greeting {
   const hour = new Date().getHours()
   if (hour >= 5 && hour < 12) return GREETINGS.morning

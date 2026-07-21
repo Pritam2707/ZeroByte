@@ -19,10 +19,7 @@ interface RecentItem {
   status: Status;
 }
 
-const INITIAL_RECENT: RecentItem[] = [
-  { name: "annual_report.pdf", meta: "18.4 MB → 3.1 MB", status: "done" },
-  { name: "scanned_notes.pdf", meta: "42.0 MB → 6.8 MB", status: "done" },
-];
+const INITIAL_RECENT: RecentItem[] = []
 
 
 

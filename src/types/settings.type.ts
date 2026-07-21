@@ -1,52 +1,49 @@
-// settings.types.ts
-export interface FFmpegSettings {
-  multiThreaded: boolean;
-  defaultCodec: "av1" | "vp9" | "h264";
-  defaultQuality: "low" | "balanced" | "high";
-}
-
-export interface ImageSettings {
-  defaultFormat: "webp" | "avif" | "jpeg";
-  defaultQuality: number; // 0–100
-}
-
-export interface PdfSettings {
-  defaultDpi: 150 | 300;
-  stripMetadata: boolean;
-  flattenForms: boolean;
-}
-
-export interface GeneralSettings {
-  autoClearCache: boolean;
-  saveLocation: "downloads" | "prompt";
-  analyticsEnabled: boolean;
-}
+// types/settings.type.ts
 
 export interface AppSettings {
-  general: GeneralSettings;
-  ffmpeg: FFmpegSettings;
-  image: ImageSettings;
-  pdf: PdfSettings;
+  general: {
+    theme: "dark" | "oled" | "system";
+    defaultQuality: "low" | "balanced" | "high";
+    keepOriginals: boolean;
+    autoClearCache: boolean;
+    saveLocation: "downloads" | "ask";
+    analyticsEnabled: boolean;
+    hapticsEnabled: boolean; // 👈 Track global mobile vibrations
+  };
+  ffmpeg: {
+    threads: number;
+    autoMutePreview: boolean; // 👈 Dynamic media player profile selector
+  };
+  image: {
+    fallbackFormat: "jpg" | "png" | "webp";
+    preserveMetadata: boolean;
+  };
+  pdf: {
+    rasterizeThreshold: number;
+    compressImages: boolean;
+  };
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
   general: {
+    theme: "dark",
+    defaultQuality: "balanced",
+    keepOriginals: true,
     autoClearCache: true,
     saveLocation: "downloads",
     analyticsEnabled: false,
+    hapticsEnabled: true,
   },
   ffmpeg: {
-    multiThreaded: true,
-    defaultCodec: "av1",
-    defaultQuality: "balanced",
+    threads: 2,
+    autoMutePreview: true,
   },
   image: {
-    defaultFormat: "webp",
-    defaultQuality: 78,
+    fallbackFormat: "webp",
+    preserveMetadata: false,
   },
   pdf: {
-    defaultDpi: 150,
-    stripMetadata: true,
-    flattenForms: true,
+    rasterizeThreshold: 15,
+    compressImages: true,
   },
 };

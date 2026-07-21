@@ -9,7 +9,7 @@ export interface PdfOptimizeOptions {
 
 interface UsePdfOptimizerResult {
   optimizing: boolean;
-  progress: number; // coarse — pipeline-stage markers, not real byte progress
+  progress: number; 
   error: Error | null;
   originalSize: number | null;
   outputSize: number | null;
@@ -57,13 +57,12 @@ export function usePdfOptimizer(): UsePdfOptimizerResult {
             const form = pdfDoc.getForm();
             form.flatten();
           } catch {
-            // no form fields present — safe to ignore
           }
         }
         setProgress(80);
 
         const outBytes = await pdfDoc.save({
-          useObjectStreams: true, // main real compression lever pdf-lib has
+          useObjectStreams: true,
           addDefaultPage: false,
         });
         setProgress(100);

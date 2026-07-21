@@ -14,14 +14,13 @@ export default function Sidebar(): JSX.Element {
         { label: 'Help', path: '/help', Icon: QuestionMarkCircleIcon },
     ];
 
-    // Reusable rendering function to keep markup clean
     const renderLinks = (items: typeof NavItems) => items.map((item) => {
         const isActive = location.pathname === item.path;
         return (
             <li key={item.path}>
                 <Link
                     to={item.path}
-                    className={`flex items-center gap-3 px-4 py-2.5 rounded-md transition-colors duration-200 font-medium
+                    className={`flex flex-shrink-0 items-center gap-3 px-4 py-2.5 rounded-md transition-colors duration-200 font-medium
                         ${isActive 
                             ? 'text-text-hi bg-primary/25 outline-1 outline-primary' 
                             : 'text-text-mid hover:text-text-hi hover:bg-bg-elevated'}`}
@@ -36,7 +35,7 @@ export default function Sidebar(): JSX.Element {
 
     return (
         <div className="hidden md:flex flex-col p-4 h-full lg:w-64 w-56 bg-bg-canvas overflow-y-auto">
-            <img src={Logo} alt="" className="w-auto h-16 self-start" />
+            <img src={Logo} alt="" className="w-auto h-16 self-start bg-black/20 rounded-md" />
             
             <ul className="mt-6 flex flex-col gap-1">
                 {renderLinks(NavItems)}

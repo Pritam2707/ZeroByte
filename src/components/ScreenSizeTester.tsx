@@ -1,3 +1,5 @@
+//Useless now
+
 import type { JSX } from "react/jsx-runtime";
 
 export default function ScreenSizeTester(): JSX.Element {
